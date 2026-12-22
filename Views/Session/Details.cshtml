@@ -1,0 +1,5 @@
+@model GymSessionViewModel
+@{ ViewData["Title"] = "Session details"; }
+<div class="card-r card-pad"><div class="page-head"><div><h1 class="page-title">@Model.Description</h1><p class="page-sub">@Model.TrainerName</p></div><span class="badge-r badge-info">@Model.Status</span></div>
+<div class="info-grid"><div class="info-item"><div class="info-label">Start</div><div class="info-value">@Model.StartDate.ToString("d MMM yyyy HH:mm")</div></div><div class="info-item"><div class="info-label">End</div><div class="info-value">@Model.EndDate.ToString("d MMM yyyy HH:mm")</div></div><div class="info-item"><div class="info-label">Capacity</div><div class="info-value">@Model.Capacity</div></div></div>
+<div class="form-actions"><a class="btn-r btn-outline-r" asp-action="Index">Back</a>@if (Model.Status == "Upcoming") { <a class="btn-r btn-primary-r" asp-action="Edit" asp-route-id="@Model.Id">Edit</a> }</div></div>

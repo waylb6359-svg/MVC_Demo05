@@ -1,0 +1,18 @@
+@model IEnumerable<GymSessionViewModel>
+@{ ViewData["Title"] = "Sessions"; }
+<div class="page-head"><div><h1 class="page-title">Sessions</h1><p class="page-sub">Gym classes and their scheduled trainers.</p></div><div class="page-actions"><a class="btn-r btn-primary-r" asp-action="Create"><i class="bi bi-plus-lg"></i> New session</a></div></div>
+<div class="card-r">
+@if (!Model.Any())
+{
+    <div class="empty"><div class="empty-icon"><i class="bi bi-calendar-week"></i></div><h3>No sessions yet</h3><a class="btn-r btn-primary-r" asp-action="Create">New session</a></div>
+}
+else
+{
+    <div class="table-wrap"><table class="table-r"><thead><tr><th>Description</th><th>Trainer</th><th>Start</th><th>End</th><th>Capacity</th><th>Status</th><th></th></tr></thead><tbody>
+    @foreach (var item in Model)
+    {
+        <tr><td><a class="person-name" asp-action="Details" asp-route-id="@item.Id">@item.Description</a></td><td>@item.TrainerName</td><td>@item.StartDate.ToString("d MMM yyyy HH:mm")</td><td>@item.EndDate.ToString("d MMM yyyy HH:mm")</td><td>@item.Capacity</td><td><span class="badge-r @(item.Status == "Upcoming" ? "badge-info" : item.Status == "Ongoing" ? "badge-ok" : "badge-mute")">@item.Status</span></td><td class="actions"><a class="icon-btn" asp-action="Details" asp-route-id="@item.Id" title="View"><i class="bi bi-eye"></i></a>@if (item.Status == "Upcoming") { <a class="icon-btn" asp-action="Edit" asp-route-id="@item.Id" title="Edit"><i class="bi bi-pencil"></i></a> } @if (item.Status != "Ongoing") { <a class="icon-btn danger" asp-action="Delete" asp-route-id="@item.Id" title="Delete"><i class="bi bi-trash3"></i></a> }</td></tr>
+    }
+    </tbody></table></div>
+}
+</div>

@@ -1,0 +1,14 @@
+@model CreateGymSessionViewModel
+@{ var title = ViewData["Title"]?.ToString() ?? "New session"; }
+<div class="page-head"><div><h1 class="page-title">@title</h1><p class="page-sub">Set the trainer, time and capacity.</p></div></div>
+<form method="post" class="card-r form-card">
+    <div asp-validation-summary="ModelOnly" class="form-alert"></div>
+    <div class="form-section"><h2 class="form-section-title">Session details</h2><div class="form-grid">
+        <div class="field full"><label asp-for="Description"></label><input asp-for="Description" class="input-r" /><span asp-validation-for="Description" class="field-error"></span></div>
+        <div class="field"><label asp-for="TrainerId"></label><select asp-for="TrainerId" asp-items="ViewBag.Trainers" class="input-r"><option value="0">Choose a trainer</option></select><span asp-validation-for="TrainerId" class="field-error"></span></div>
+        <div class="field"><label asp-for="Capacity"></label><input asp-for="Capacity" class="input-r" min="1" max="25" /><span asp-validation-for="Capacity" class="field-error"></span></div>
+        <div class="field"><label asp-for="StartDate"></label><input asp-for="StartDate" type="datetime-local" class="input-r" /><span asp-validation-for="StartDate" class="field-error"></span></div>
+        <div class="field"><label asp-for="EndDate"></label><input asp-for="EndDate" type="datetime-local" class="input-r" /><span asp-validation-for="EndDate" class="field-error"></span></div>
+    </div></div><div class="form-actions"><a class="btn-r btn-ghost-r" asp-action="Index">Cancel</a><button class="btn-r btn-primary-r" type="submit">Save session</button></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

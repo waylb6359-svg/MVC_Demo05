@@ -1,0 +1,57 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var successMessage = TempData["SuccessMessage"]?.ToString();
+    var errorMessage = TempData["ErrorMessage"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Route Gym</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/gym/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/gym/route.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <a class="brand" asp-controller="Home" asp-action="Index"><span class="brand-mark">R</span><span class="brand-text"><span class="brand-name">ROUTE</span><span class="brand-sub">Gym Management</span></span></a>
+            <nav>
+                <div class="nav-group"><div class="nav-label">Overview</div><a class="nav-link-r @(controller == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index"><i class="bi bi-grid-1x2"></i> Dashboard</a></div>
+                <div class="nav-group"><div class="nav-label">People</div><a class="nav-link-r @(controller == "Member" ? "active" : "")" asp-controller="Member" asp-action="Index"><i class="bi bi-people"></i> Members</a><a class="nav-link-r @(controller == "Trainer" ? "active" : "")" asp-controller="Trainer" asp-action="Index"><i class="bi bi-person-badge"></i> Trainers</a></div>
+                <div class="nav-group"><div class="nav-label">Gym</div><a class="nav-link-r @(controller == "Plan" ? "active" : "")" asp-controller="Plan" asp-action="Index"><i class="bi bi-tags"></i> Plans</a><a class="nav-link-r @(controller == "Membership" ? "active" : "")" asp-controller="Membership" asp-action="Index"><i class="bi bi-card-checklist"></i> Memberships</a><a class="nav-link-r @(controller == "Session" ? "active" : "")" asp-controller="Session" asp-action="Index"><i class="bi bi-calendar-week"></i> Sessions</a></div>
+            </nav>
+            <div class="sidebar-foot"><span class="track-chip">.NET Track</span><span>Route Academy</span></div>
+        </aside>
+        <div class="scrim" data-nav-toggle></div>
+        <div class="main">
+            <header class="topbar"><button class="burger" type="button" data-nav-toggle aria-label="Open menu"><i class="bi bi-list"></i></button><div class="crumbs"><a asp-controller="Home" asp-action="Index"><i class="bi bi-house-door"></i></a><span class="sep">/</span><span class="here">@ViewData["Title"]</span></div><div class="topbar-right"><span class="date-chip"><i class="bi bi-calendar3"></i> @DateTime.Today.ToString("dddd, d MMM yyyy")</span></div></header>
+            @if (ViewData["HasLocalToasts"] is not true && (successMessage is not null || errorMessage is not null))
+            {
+                <div class="toasts" role="status" aria-live="polite">
+                    @if (successMessage is not null)
+                    {
+                        <div class="toast-r"><i class="bi bi-check-circle-fill"></i><span>@successMessage</span><button type="button" aria-label="Close">&times;</button></div>
+                    }
+                    @if (errorMessage is not null)
+                    {
+                        <div class="toast-r error"><i class="bi bi-exclamation-circle-fill"></i><span>@errorMessage</span><button type="button" aria-label="Close">&times;</button></div>
+                    }
+                </div>
+            }
+            <main class="content">@RenderBody()</main>
+        </div>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/gym/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+
+
+
+
+

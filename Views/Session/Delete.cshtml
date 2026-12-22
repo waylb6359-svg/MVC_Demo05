@@ -1,0 +1,4 @@
+@model GymSessionViewModel
+@{ ViewData["Title"] = "Delete session"; }
+<div class="card-r confirm-card"><div class="confirm-icon"><i class="bi bi-trash3"></i></div><h2>Delete this session?</h2><p>@Model.Description</p>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="confirm-actions"><a class="btn-r btn-outline-r" asp-action="Details" asp-route-id="@Model.Id">Keep session</a><button class="btn-r btn-danger-r" type="submit">Delete</button></form></div>
